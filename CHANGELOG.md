@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- DevPanel is now open source under the MIT license.
+- The installer puts that license and the licenses of the libraries in the app next to the program.
+
 ## 0.1.0
 
 The first version.

@@ -2,11 +2,11 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "DevPanel",
   "mainBinaryName": "DevPanel",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "identifier": "com.devpanel.desktop",
   "build": {
     "beforeDevCommand": "bun run dev",
-    "beforeBuildCommand": "bun run build",
+    "beforeBuildCommand": "bun run notices && bun run build",
     "devUrl": "http://127.0.0.1:1420",
     "frontendDist": "../dist"
   },
@@ -50,6 +50,10 @@
   "bundle": {
     "active": true,
     "targets": ["nsis"],
+    "resources": {
+      "../LICENSE": "LICENSE.txt",
+      "../THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt"
+    },
     "category": "DeveloperTool",
     "shortDescription": "Start, stop and watch local projects, servers and sites",
     "windows": { "nsis": { "installMode": "currentUser" } },

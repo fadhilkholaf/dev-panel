@@ -41,7 +41,7 @@ Each site is requested at its interval while the app runs, also in the tray. It 
 
 ## Installer
 
-It installs for the current user, without administrator rights. It is not signed, so Windows SmartScreen may warn about it on other computers. Updating or removing the app closes it, and that ends the commands it is running. The uninstaller keeps your settings unless you tick the box to delete them.
+Download it from the [latest release](https://github.com/fadhilkholaf/dev-panel/releases/latest). It installs for the current user, without administrator rights. It is not signed, so Windows SmartScreen may warn about it on other computers. Updating or removing the app closes it, and that ends the commands it is running. The uninstaller keeps your settings unless you tick the box to delete them.
 
 ## Releasing
 
@@ -53,6 +53,7 @@ GitHub then runs the tests, builds the installer and publishes the release. Do n
 
 ## How it fits together
 
+- `scripts/`: the text of a release, and the third-party notices.
 - `src/lib/ipc.ts`: every call the UI can make. Each one is a function in `src-tauri/src/commands.rs`, listed in `build.rs` and allowed in `capabilities/main.json`.
 - `src-tauri/src/process/`: starting, watching and stopping commands, and their logs. Independent of Tauri.
 - `src-tauri/src/ports.rs`: who listens on which port, and the checks before ending a process.
@@ -60,3 +61,7 @@ GitHub then runs the tests, builds the installer and publishes the release. Do n
 - `src-tauri/src/sites/`: checking the sites. `notify.rs` turns what it finds into notifications.
 - `src-tauri/src/window.rs`, `tray.rs`: closing, hiding, quitting and the tray icon.
 - `src-tauri/src/platform/`: everything specific to an operating system, behind the three traits in `mod.rs`. Linux needs one new file there.
+
+## License
+
+MIT. See [LICENSE](LICENSE). The libraries in the app have their own licenses, listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). Every build updates that file, and the installer puts both next to the program. If a library has no license text, the build fails until you add it to `scripts/notices.ts`.
