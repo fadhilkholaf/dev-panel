@@ -1,0 +1,197 @@
+/* What the Servers tab adds to the look of the Projects tab in app.css. Selectors with two classes
+   change something that app.css sets, whichever of the two files comes first. */
+
+.server-summary,
+.server-subtitle {
+  display: flex;
+  gap: 8px;
+}
+
+.server-summary {
+  justify-content: space-between;
+}
+
+.server-summary > :last-child,
+.server-subtitle > :last-child {
+  flex: none;
+}
+
+/* In a low window a problem takes its room from both, so that each stays usable. */
+.server-services {
+  min-height: 84px;
+}
+
+.output-pane.server-log {
+  min-height: 112px;
+}
+
+.command-row.service-row {
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+}
+
+.service-description {
+  margin-left: 8px;
+  color: var(--text-dim);
+}
+
+.service-details {
+  /* Keeps the rows in place while the details are not known yet. */
+  min-height: 1.4em;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+/* The selected service shows everything there is. */
+.service-row[data-selected] .service-details {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.state-not_found,
+.state-masked,
+.state-unknown {
+  color: var(--warn);
+}
+
+/* ---- Sites ---- */
+
+.sites-item {
+  flex: none;
+  padding: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.command-list.site-list {
+  flex: 1;
+  max-height: none;
+}
+
+.site-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.site-problem {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.site-seconds {
+  flex: 1;
+}
+
+.site-seconds select {
+  min-height: 28px;
+  padding: 3px 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font: inherit;
+  font-weight: 400;
+}
+
+/* ---- Problems ---- */
+
+.remote-error {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 84px;
+  max-height: 40%;
+  padding: 7px 8px 7px 14px;
+  overflow-y: auto;
+  border-bottom: 1px solid var(--border);
+  background: var(--danger-bg);
+}
+
+/* In a low window the list gives way first. */
+.project-view > .remote-error {
+  flex-shrink: 0.2;
+}
+
+/* Next to a log there is often nothing else to show. */
+.log-view .remote-error {
+  max-height: 70%;
+}
+
+.remote-error > .icon {
+  margin-top: 1px;
+  color: var(--danger);
+}
+
+.remote-error-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.remote-error-title {
+  font-weight: 600;
+}
+
+.remote-error[data-host-key] {
+  border: 2px solid var(--danger);
+}
+
+.remote-error[data-host-key] .remote-error-title {
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.remote-text {
+  max-height: 110px;
+  margin: 0;
+  padding: 5px 8px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-raised);
+  font: 12px/1.4 var(--mono);
+  white-space: pre-wrap;
+}
+
+.remote-example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.remote-example .remote-text {
+  flex: 1 1 100%;
+}
+
+/* Inside the row of the service, above the stretched button that selects it. */
+.service-problem {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  margin: 4px 0;
+}
+
+.service-problem .remote-error {
+  max-height: none;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 14px;
+}
+
+.facts dt {
+  color: var(--text-dim);
+}
+
+.facts dd {
+  overflow-wrap: anywhere;
+}

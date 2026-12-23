@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-restart-command"
+description = "Enables the restart_command command without any pre-configured scope."
+commands.allow = ["restart_command"]
+
+[[permission]]
+identifier = "deny-restart-command"
+description = "Denies the restart_command command without any pre-configured scope."
+commands.deny = ["restart_command"]

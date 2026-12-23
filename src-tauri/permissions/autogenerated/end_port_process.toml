@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-end-port-process"
+description = "Enables the end_port_process command without any pre-configured scope."
+commands.allow = ["end_port_process"]
+
+[[permission]]
+identifier = "deny-end-port-process"
+description = "Denies the end_port_process command without any pre-configured scope."
+commands.deny = ["end_port_process"]

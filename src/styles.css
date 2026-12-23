@@ -1,0 +1,33 @@
+/* Design tokens. Components use these variables only, never raw colours. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f7f9, #15171b);
+  --bg-raised: light-dark(#ffffff, #1c1f24);
+  --bg-sunken: light-dark(#eceef2, #101215);
+  --bg-hover: light-dark(#e6e9ee, #262a31);
+  --bg-selected: light-dark(#dbe6fb, #243352);
+  --border: light-dark(#d8dce3, #2c3139);
+  --border-strong: light-dark(#8b93a1, #69717e);
+  --text: light-dark(#1b1f26, #e4e7ec);
+  --text-dim: light-dark(#59616e, #9aa3b0);
+  --accent: light-dark(#1d5fd1, #7aa8ff);
+  --accent-text: light-dark(#ffffff, #0d1626);
+  --danger: light-dark(#b8232f, #ff8089);
+  --danger-bg: light-dark(#fbe9ea, #3a1d21);
+  --ok: light-dark(#17753a, #5fd38a);
+  --warn: light-dark(#8a5800, #f0b757);
+  --warn-bg: light-dark(#fcf2dc, #352a14);
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --radius: 6px;
+  --shadow: 0 12px 40px light-dark(rgb(20 25 35 / 0.22), rgb(0 0 0 / 0.55));
+}
+
+/* Set by state/preferences.ts. Without the attribute the app follows Windows. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

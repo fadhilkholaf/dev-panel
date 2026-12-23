@@ -1,0 +1,181 @@
+.ports-view {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.ports-view > .banner {
+  flex: none;
+}
+
+.ports-toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 8px 7px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ports-toolbar .check {
+  flex: none;
+}
+
+.ports-filter {
+  flex: 0 1 320px;
+  min-width: 0;
+  height: 28px;
+  padding: 3px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+}
+
+.ports-filter::placeholder {
+  color: var(--text-dim);
+  opacity: 1;
+}
+
+.ports-count {
+  flex: 1;
+  color: var(--text-dim);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ports-scroller {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  /* Keeps a focused row clear of the header. */
+  scroll-padding-top: 30px;
+  background: var(--bg-raised);
+}
+
+.ports-scroller:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Fixed, so that no column moves when the list is refreshed. */
+.ports-table {
+  width: 100%;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.ports-table :is(th, td) {
+  height: 32px;
+  padding: 2px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.ports-table :is(th, td):first-child {
+  padding-left: 14px;
+}
+
+.ports-table thead th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  height: 28px;
+  background: var(--bg);
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ports-table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.ports-table tbody tr[data-mine] {
+  background: var(--bg-selected);
+}
+
+.ports-table tbody tr[data-mine] th {
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+.col-port {
+  width: 72px;
+}
+
+.col-address {
+  width: 250px;
+}
+
+.col-pid {
+  width: 68px;
+}
+
+.col-project {
+  width: 26%;
+}
+
+.col-action {
+  width: 86px;
+}
+
+.sort-button {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  margin-left: -4px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font-weight: 600;
+}
+
+.sort-button:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.port-address {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.port-address .hint {
+  flex: none;
+}
+
+.port-action {
+  text-align: right;
+}
+
+.link {
+  display: flex;
+  max-width: 100%;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* A long project name gives way first, so the command stays readable. */
+.link-command {
+  flex: none;
+  max-width: 70%;
+  white-space: pre;
+}
+
+@media (max-width: 860px) {
+  .col-address {
+    width: 234px;
+  }
+
+  .col-project {
+    width: 23%;
+  }
+}
